@@ -19,6 +19,8 @@ Keep the code modular so the model, channel or metrics can be swapped.
 - Every deviation from the paper or spec goes in `DEVIATIONS.md` with the reason.
 - Do not claim a result matches the paper or that the idea is novel/patent-clear until checked. Say plainly when it does not pass.
 - Patent scoping (not legal clearance): NN input is the FFE/DFE residual path, loss is MSE/sign-LMS on the residual, not cross-entropy on LLRs.
+- Logging: after every work step append a dated entry to `docs/PROJECT_LOG.md` and update its gap table. When a module changes, update
+  the matching lesson in `lessons/` (index in `lessons/README.md`) and add a change-log row. Failures are logged, not hidden.
 - Teaching mode: Prasen is learning PyTorch. Every PyTorch step gets a comment saying what it does, the tensor shape (e.g. `# (B, T)`), and why. Start each new module with a "what you learn here" note. Roadmap in `docs/PYTORCH_ROADMAP.md`. Non-PyTorch code keeps short comments, no filler.
 
 ## Layout
