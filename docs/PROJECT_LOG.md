@@ -95,6 +95,11 @@ Environment, `rnc/common.py runlog.py matlab_bridge.py pam4.py`, tests, workbook
 - Only 2 seeds tested, so a confirmation run of all 25 jobs with `--batch 256 --outdir stats_b256` was started (not finished at
   the time of this entry). If it holds, make batch 256 the default and re-aggregate. Until then the headline numbers above are the batch-64 ones.
 
+### 2026-12-17 - Study exercises (lessons/exercises)
+- 3-day plan (about 24 h) with fill-in exercises: ex1 signal chain, ex2 model, ex3 quantization, ex4 rebuild. Checks compare student code with the
+  project's own functions. Verified using a reference `solutions.py`: all PASS with it, all TODO without. Two of my own checks were wrong at first
+  (a negative-index wraparound in R1, a noise tolerance in R1) and were fixed. E2.4 ablation not run.
+
 ### Things that went wrong (kept on purpose)
 - A long wait on the confirmation run timed out and killed its jobs (about 2 hours lost); relaunched as a background task.
 - One 12 dB seed stalled (see above).
