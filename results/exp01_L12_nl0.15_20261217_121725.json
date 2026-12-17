@@ -1,0 +1,185 @@
+{
+  "run_id": "exp01_L12_nl0.15_20261217_121725",
+  "timestamp": "2026-12-17 12:17:25",
+  "phase": 1,
+  "experiment": "exp01_L12_nl0.15",
+  "seed": 0,
+  "device": "cpu",
+  "git_commit": "none",
+  "python": "3.14.3",
+  "config": {
+    "channel": {
+      "loss_db": 12.0,
+      "osr": 32,
+      "span_ui": 64,
+      "delay_ui": 10,
+      "pre_mix": 0.05,
+      "skew_ui": 0.0,
+      "nl_a": 0.15,
+      "n_taps": 32
+    },
+    "ffe": {
+      "ffe_taps": 24,
+      "ffe_pre": 8,
+      "dfe_taps": 5
+    },
+    "model": {
+      "past": 4,
+      "future": 4,
+      "width": 16,
+      "depth": 2,
+      "act": "hardtanh"
+    },
+    "train": {
+      "seed": 0,
+      "steps": 3000,
+      "batch_streams": 64,
+      "stream_len": 128,
+      "lr": 0.003,
+      "lr_final": 0.0003,
+      "weight_decay": 0.0,
+      "snr_db": 19.0,
+      "device": "cpu",
+      "guard": 48
+    },
+    "eval": {
+      "seed": 1234,
+      "n_streams": 256,
+      "stream_len": 1000,
+      "snr_db": [
+        15,
+        17,
+        19,
+        21,
+        23
+      ]
+    }
+  },
+  "result": {
+    "eval": [
+      {
+        "snr_db": 15,
+        "n_symbols": 256000,
+        "ffe_dfe_sym_err": 12989,
+        "ffe_dfe_bit_err": 12989,
+        "rnc_sym_err": 13048,
+        "rnc_bit_err": 13048,
+        "ffe_dfe_ser": 0.05073828125,
+        "ffe_dfe_ber": 0.025369140625,
+        "rnc_ser": 0.05096875,
+        "rnc_ber": 0.025484375
+      },
+      {
+        "snr_db": 17,
+        "n_symbols": 256000,
+        "ffe_dfe_sym_err": 3761,
+        "ffe_dfe_bit_err": 3761,
+        "rnc_sym_err": 3751,
+        "rnc_bit_err": 3751,
+        "ffe_dfe_ser": 0.01469140625,
+        "ffe_dfe_ber": 0.007345703125,
+        "rnc_ser": 0.01465234375,
+        "rnc_ber": 0.007326171875
+      },
+      {
+        "snr_db": 19,
+        "n_symbols": 256000,
+        "ffe_dfe_sym_err": 664,
+        "ffe_dfe_bit_err": 664,
+        "rnc_sym_err": 660,
+        "rnc_bit_err": 660,
+        "ffe_dfe_ser": 0.00259375,
+        "ffe_dfe_ber": 0.001296875,
+        "rnc_ser": 0.002578125,
+        "rnc_ber": 0.0012890625
+      },
+      {
+        "snr_db": 21,
+        "n_symbols": 256000,
+        "ffe_dfe_sym_err": 38,
+        "ffe_dfe_bit_err": 38,
+        "rnc_sym_err": 42,
+        "rnc_bit_err": 42,
+        "ffe_dfe_ser": 0.0001484375,
+        "ffe_dfe_ber": 7.421875e-05,
+        "rnc_ser": 0.0001640625,
+        "rnc_ber": 8.203125e-05
+      },
+      {
+        "snr_db": 23,
+        "n_symbols": 256000,
+        "ffe_dfe_sym_err": 0,
+        "ffe_dfe_bit_err": 0,
+        "rnc_sym_err": 0,
+        "rnc_bit_err": 0,
+        "ffe_dfe_ser": 0.0,
+        "ffe_dfe_ber": 0.0,
+        "rnc_ser": 0.0,
+        "rnc_ber": 0.0
+      }
+    ],
+    "train_hist": [
+      {
+        "step": 250,
+        "loss": 0.10391347134113312,
+        "baseline_mse": 0.10466751456260681
+      },
+      {
+        "step": 500,
+        "loss": 0.10215190771222114,
+        "baseline_mse": 0.10411874949932098
+      },
+      {
+        "step": 750,
+        "loss": 0.1020962119102478,
+        "baseline_mse": 0.10241684317588806
+      },
+      {
+        "step": 1000,
+        "loss": 0.08911463496088981,
+        "baseline_mse": 0.1028544083237648
+      },
+      {
+        "step": 1250,
+        "loss": 0.04316506651043892,
+        "baseline_mse": 0.10593093931674957
+      },
+      {
+        "step": 1500,
+        "loss": 0.03834519146382809,
+        "baseline_mse": 0.10191668570041656
+      },
+      {
+        "step": 1750,
+        "loss": 0.034285112746059894,
+        "baseline_mse": 0.10489623993635178
+      },
+      {
+        "step": 2000,
+        "loss": 0.018087591785937548,
+        "baseline_mse": 0.10642670094966888
+      },
+      {
+        "step": 2250,
+        "loss": 0.011597321465611458,
+        "baseline_mse": 0.10390986502170563
+      },
+      {
+        "step": 2500,
+        "loss": 0.010514529218897223,
+        "baseline_mse": 0.10654163360595703
+      },
+      {
+        "step": 2750,
+        "loss": 0.009855810523033142,
+        "baseline_mse": 0.1027032732963562
+      },
+      {
+        "step": 3000,
+        "loss": 0.009798265095800162,
+        "baseline_mse": 0.10263989120721817
+      }
+    ]
+  },
+  "notes": "EXP01 RESULT: RNC did NOT beat FFE24+DFE5. 12 dB channel, 3000 steps, train SNR 19. BER@19dB base->RNC: nl0 5.66e-4->7.44e-4 (worse), nl0.15 1.297e-3->1.289e-3 (no gain). Run had no validation set; logged train loss (nl0.15 0.0098) NOT reproduced in later 1500-step rerun with val set (0.081). Treat as unreliable."
+}

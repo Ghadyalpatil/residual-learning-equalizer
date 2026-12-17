@@ -1,0 +1,141 @@
+{
+ "cfg": {
+  "channel": {
+   "loss_db": 16.0,
+   "osr": 32,
+   "span_ui": 64,
+   "delay_ui": 10,
+   "pre_mix": 0.05,
+   "skew_ui": 0.0,
+   "nl_a": 0.15,
+   "n_taps": 32
+  },
+  "ffe": {
+   "ffe_taps": 24,
+   "ffe_pre": 8,
+   "dfe_taps": 5
+  },
+  "model": {
+   "past": 4,
+   "future": 4,
+   "width": 16,
+   "depth": 2,
+   "n_margin": 2,
+   "bits_w": 0,
+   "bits_a": 0,
+   "act": "hardtanh"
+  },
+  "train": {
+   "seed": 0,
+   "steps": 1500,
+   "batch_streams": 64,
+   "stream_len": 128,
+   "lr": 0.003,
+   "lr_final": 0.0003,
+   "weight_decay": 0.0,
+   "snr_db": 21.0,
+   "device": "cpu",
+   "guard": 48,
+   "hard_weight": 0.0,
+   "shaky_margin": 0.3
+  },
+  "eval": {
+   "seed": 1234,
+   "n_streams": 1024,
+   "stream_len": 1000,
+   "snr_db": [
+    16.0,
+    18.0,
+    20.0,
+    22.0,
+    24.0,
+    26.0
+   ]
+  }
+ },
+ "op_snr": 21.0,
+ "n_symbols": 1024000,
+ "ffe_dfe_bit_err": 3465,
+ "params": 753,
+ "macs": 704,
+ "rows": [
+  {
+   "mode": "float",
+   "bits_w": 0,
+   "bits_a": 0,
+   "bit_err": 3111
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 8,
+   "bits_a": 8,
+   "bit_err": 3104
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 6,
+   "bits_a": 8,
+   "bit_err": 3114
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 6,
+   "bits_a": 6,
+   "bit_err": 3164
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 5,
+   "bits_a": 6,
+   "bit_err": 3122
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 4,
+   "bits_a": 6,
+   "bit_err": 3288
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 4,
+   "bits_a": 4,
+   "bit_err": 3602
+  },
+  {
+   "mode": "PTQ",
+   "bits_w": 3,
+   "bits_a": 6,
+   "bit_err": 3394
+  },
+  {
+   "mode": "QAT",
+   "bits_w": 6,
+   "bits_a": 8,
+   "bit_err": 3114
+  },
+  {
+   "mode": "QAT",
+   "bits_w": 5,
+   "bits_a": 6,
+   "bit_err": 3122
+  },
+  {
+   "mode": "QAT",
+   "bits_w": 4,
+   "bits_a": 6,
+   "bit_err": 3139
+  },
+  {
+   "mode": "QAT",
+   "bits_w": 4,
+   "bits_a": 4,
+   "bit_err": 3602
+  },
+  {
+   "mode": "QAT",
+   "bits_w": 3,
+   "bits_a": 6,
+   "bit_err": 3157
+  }
+ ]
+}

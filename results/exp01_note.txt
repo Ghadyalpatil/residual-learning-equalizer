@@ -1,0 +1,1 @@
+EXP01 RESULT: RNC did NOT beat FFE24+DFE5. 12 dB channel, 3000 steps, train SNR 19. BER@19dB base->RNC: nl0 5.66e-4->7.44e-4 (worse), nl0.15 1.297e-3->1.289e-3 (no gain). Run had no validation set; logged train loss (nl0.15 0.0098) NOT reproduced in later 1500-step rerun with val set (0.081). Treat as unreliable.

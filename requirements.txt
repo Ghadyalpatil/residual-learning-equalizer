@@ -1,0 +1,8 @@
+# torch (CPU) is installed separately, see docs/SETUP.md
+numpy
+scipy
+pandas
+matplotlib
+optuna
+openpyxl
+pytest

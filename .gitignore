@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+data/*
+!data/.gitkeep
+results/*.mat
+rtl/build/
+*.vcd
+*.vvp
+.pytest_cache/
+*.pt.bak
+# third-party paper and its extracted text (not ours to redistribute)
+docs/*.pdf
+docs/_neuraleq_text.txt
+# Excel lock files
+~$*.xlsx
