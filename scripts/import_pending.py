@@ -1,4 +1,4 @@
-"""Write runs saved as JSON (results/sweep, results/quant) into results/rnc_results.xlsx.
+"""Write runs saved as JSON (results/sweep, results/stats, results/quant) into results/rnc_results.xlsx.
 
 Needed because Excel locks the workbook while it is open. Close Excel, then:  python scripts/import_pending.py
 Safe to re-run: files already imported are listed in results/imported.txt and skipped.
@@ -30,12 +30,13 @@ if note_f.exists() and "exp01_note" not in done:
     wb.save(WORKBOOK)
     done.add("exp01_note")
 
-for f in sorted((ROOT / "results" / "sweep").glob("*.json")):
+for f in sorted(list((ROOT / "results" / "sweep").glob("*.json")) + list((ROOT / "results" / "stats").glob("L*_s*.json"))):
     if f.name in done:
         continue
     j = json.loads(f.read_text()); a = j["args"]
-    rid = log_run(f"exp01sweep_L{a['loss']:g}_nl{a['nl']:g}", 1, a["seed"], a["device"], j["cfg"],
-                  {"rows": j["rows"]}, notes="margin features, plain MSE, 1500 steps, 1 seed")
+    kind = "exp04stats" if f.parent.name == "stats" else "exp01sweep"
+    rid = log_run(f"{kind}_L{a['loss']:g}_nl{a['nl']:g}_s{a['seed']}", 1, a["seed"], a.get("device", "cpu"), j["cfg"],
+                  {"rows": j["rows"]}, notes=f"{kind}: margin features, plain MSE, {a['steps'] if 'steps' in a else 1500} steps, seed {a['seed']}")
     for r in j["rows"]:
         for eq, k in (("FFE24+DFE5", "ffe_dfe"), ("FFE24+DFE5+RNC", "rnc")):
             append_row("BER_vs_SNR", {"run_id": rid, "channel": f"synthetic_nl{a['nl']:g}", "loss_db": a["loss"],

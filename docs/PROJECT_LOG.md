@@ -9,12 +9,13 @@ Rule: after every work step, add a dated entry under **Log** and update the **Ga
   cross-check, hardware cost table, plots, multi-seed statistics.
 - Repo: private GitHub `Ghadyalpatil/residual-learning-equalizer`. Do not make it public (patent scoping, see CLAUDE.md).
 
-## Headline results so far (all single seed, synthetic channels, see DEVIATIONS.md)
+## Headline results (5 seeds, synthetic channels, see DEVIATIONS.md; table in results/stats/summary.md)
 | Finding | Number | Where |
 |---|---|---|
-| RNC on linear channel (4 losses) | 0% gain (falls back to baseline) | results/sweep |
-| RNC on nonlinear channel (nl_a=0.15), operating SNR | -9% (12 dB), -12% (16 dB), -9% (21 dB) bit errors; 0% at 7 dB | results/sweep |
-| Equivalent SNR gain | about 0.1 dB | slope of 12 dB channel BER curve |
+| RNC on linear channel | 0% gain, all 5 seeds identical to baseline (12 dB tested with 5 seeds; other losses single-seed) | results/stats, results/sweep |
+| RNC on nonlinear channel (nl_a=0.15), at BER about 1e-3, mean of 5 seeds | 12 dB: -6.0 +- 3.4% (4 of 5 seeds improve); 16 dB: -9.7 +- 0.4% (5/5); 21 dB: -12.6 +- 0.8% (5/5); 7 dB: 0 | results/stats |
+| Gain grows with SNR (lower BER) | 16 dB channel: -4% at BER 1e-2, -19% at 1.6e-4 | results/stats |
+| Equivalent SNR gain | about 0.1 dB at BER 1e-3, about 0.15 dB at 2e-4 (16 dB channel) | BER slope of that channel |
 | FFE+DFE errors that are DFE error propagation | 42% linear, 35% nonlinear | rnc/experiments/diag_errors.py |
 | Quantization | gain kept down to 5-bit weights / 6-bit activations; lost at 4-bit activations | results/quant |
 | Size | 753 params, 704 MACs/symbol (+29 for FFE24/DFE5) vs NeuralEQ 2,080 MACs, 38,564 params | docs/NEURALEQ_NOTES.md |
@@ -44,14 +45,14 @@ Status is tracked in the table below.
 
 | Gap | Status | Date |
 |---|---|---|
-| G1 statistics | not started | |
+| G1 statistics | DONE (5 seeds, 2M symbols/point, 6 SNR points, 5 channels) | 2026-12-17 |
 | G2 NeuralEQ baseline | not started | |
 | G3 linear-channel weakness | open question | |
 | G4 generalisation | not started | |
 | G5 pruning | not started | |
 | G6 cost/latency/MATLAB/RTL | quantization done; rest not started | 2026-12-17 |
 | G7 plots | not started | |
-| G8 workbook import | blocked (Excel lock) | 2026-12-17 |
+| G8 workbook import | blocked (Excel lock); importer now also reads results/stats | 2026-12-17 |
 
 ## Log
 ### 2026-12-10 - Phase 0
@@ -77,6 +78,16 @@ Environment, `rnc/common.py runlog.py matlab_bridge.py pam4.py`, tests, workbook
 12. Private GitHub repo created and pushed (commit 1a4324c).
 13. External review received; triaged above. Lessons written in `lessons/`.
 
+### 2026-12-17 - G1 statistics (exp04_stats.py, agg_stats.py)
+- 25 runs (5 channels x 5 seeds), ~2M symbols per SNR point, seed changes train data, FFE/DFE fit, validation and test noise.
+- Earlier single-seed numbers were slightly optimistic at 12 dB (-9.8% then, -6.0 +- 3.4% now). 16 dB and 21 dB are tight (std <= 0.8%).
+- One of five 12 dB seeds (seed 3) never beat the baseline on validation, so the RNC fell back to doing nothing: training is not
+  reliable at 12 dB with 1500 steps. Unconfirmed suspect: the long initial plateau seen earlier. Where trained, gain is -7% to -8.6% at 19 dB.
+- Gain grows as SNR rises. Unconfirmed explanation: at low SNR errors are noise-dominated, at high SNR a larger share is DFE propagation.
+- 7 dB nonlinear: no gain (as before). Linear 12 dB: exactly 0 in all seeds.
+- Equivalent SNR gain is small: about 0.1-0.15 dB. The cost argument (G9) is therefore essential.
+
 ### Things that went wrong (kept on purpose)
+- One 12 dB seed stalled (see above).
 - First sweep ran 8 jobs at once and the workbook was locked by Excel; results sit in JSON until `scripts/import_pending.py` runs.
 - exp01's first two runs had no validation set; their notes in the workbook say so.

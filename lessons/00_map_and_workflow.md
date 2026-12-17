@@ -58,6 +58,8 @@ Use the venv Python, not the system one.
 | Train + evaluate one channel | `.venv\Scripts\python -m rnc.experiments.exp01_rnc_basic --loss 12 --nl 0.15 --train-snr 19 --snr 17 19 21 --steps 1500` | ~2.5 min |
 | Same, without touching the workbook, save JSON | add `--no-log --out results/sweep/NAME.json` | |
 | Quantization study | `.venv\Scripts\python -m rnc.experiments.exp03_quant --loss 12 --nl 0.15 --train-snr 19 --op-snr 19` | ~8 min |
+| Statistics: one channel+seed (5 seeds x 5 channels were run) | `.venv\Scripts\python -m rnc.experiments.exp04_stats --loss 16 --nl 0.15 --train-snr 21 --seed 0` | ~5 min |
+| Aggregate statistics over seeds | `.venv\Scripts\python -m rnc.experiments.agg_stats` | seconds |
 | Where do errors come from | `.venv\Scripts\python -m rnc.experiments.diag_errors` | ~30 s |
 | Tensor lesson | `.venv\Scripts\python lessons\lesson_01_tensors.py` | seconds |
 | Import saved JSON into the workbook | close Excel, then `.venv\Scripts\python scripts\import_pending.py` | seconds |
@@ -72,6 +74,7 @@ Hyperparameters are in `rnc/config.py`; change them there (or via flags) rather 
 | Live progress (loss, validation errors, BER table) | the terminal (stdout) | `train.py`, experiments |
 | One JSON per logged run | `results/<experiment>_<timestamp>.json` | `runlog.log_run` |
 | Sweep / quantization results waiting for the workbook | `results/sweep/*.json`, `results/quant/*.json` | `--out`, `exp03_quant` |
+| Per-seed statistics, and the aggregated table | `results/stats/L*_s*.json`, `results/stats/summary.md` | `exp04_stats`, `agg_stats` |
 | Trained weights | `results/models/*.pt` (PyTorch `state_dict`) | `exp03_quant` |
 | Spreadsheet of everything (sheets: Runs, BER_vs_SNR, Complexity, Pruning, Quantization, Generalisation, Impairments, MATLAB_Crosscheck, RTL) | `results/rnc_results.xlsx` | `runlog`, `import_pending.py` |
 | Plots | none yet (planned, gap G7) | |
@@ -94,3 +97,4 @@ Fixed seeds (`common.seed_everything`, a `torch.Generator` per data stream), tra
 | Date | Change |
 |---|---|
 | 2026-12-17 | Created |
+| 2026-12-17 | Added exp04_stats / agg_stats and results/stats |
