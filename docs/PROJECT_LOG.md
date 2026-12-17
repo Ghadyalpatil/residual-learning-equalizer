@@ -45,7 +45,7 @@ Status is tracked in the table below.
 
 | Gap | Status | Date |
 |---|---|---|
-| G1 statistics | DONE (5 seeds, 2M symbols/point, 6 SNR points, 5 channels) | 2026-12-17 |
+| G1 statistics | DONE with batch 64 (one 12 dB seed stalled). Confirmation with batch 256 running | 2026-12-17 |
 | G2 NeuralEQ baseline | not started | |
 | G3 linear-channel weakness | open question | |
 | G4 generalisation | not started | |
@@ -87,7 +87,16 @@ Environment, `rnc/common.py runlog.py matlab_bridge.py pam4.py`, tests, workbook
 - 7 dB nonlinear: no gain (as before). Linear 12 dB: exactly 0 in all seeds.
 - Equivalent SNR gain is small: about 0.1-0.15 dB. The cost argument (G9) is therefore essential.
 
+### 2026-12-17 - Fixing the stalled seed (tuning, results/tune_*)
+- Seed 3 (12 dB nl0.15) learned the bias fix but not the propagation fix; loss flat from step 500. Looks like gradient noise: the
+  useful signal comes from rare events (about 1 symbol in 1000).
+- Four variants on seeds 3 and 0, chosen by validation errors only: 4000 steps (-7.2%/-8.7%), lr 1e-2 (stalled/-8.0%),
+  no lr decay (stalled/-8.5%), batch 256 streams (-9.0%/-8.0%). Batch 256 is cheapest (DFE loop is vectorised over streams).
+- Only 2 seeds tested, so a confirmation run of all 25 jobs with `--batch 256 --outdir stats_b256` was started (not finished at
+  the time of this entry). If it holds, make batch 256 the default and re-aggregate. Until then the headline numbers above are the batch-64 ones.
+
 ### Things that went wrong (kept on purpose)
+- A long wait on the confirmation run timed out and killed its jobs (about 2 hours lost); relaunched as a background task.
 - One 12 dB seed stalled (see above).
 - First sweep ran 8 jobs at once and the workbook was locked by Excel; results sit in JSON until `scripts/import_pending.py` runs.
 - exp01's first two runs had no validation set; their notes in the workbook say so.

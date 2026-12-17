@@ -28,12 +28,22 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=1500)
     ap.add_argument("--eval-streams", type=int, default=2048)
+    ap.add_argument("--lr", type=float, default=None)
+    ap.add_argument("--lr-final", type=float, default=None)
+    ap.add_argument("--batch", type=int, default=None, help="streams per step (default 64)")
+    ap.add_argument("--outdir", default="stats", help="subfolder of results/")
     a = ap.parse_args()
 
     cfg = Cfg()
     cfg.channel.loss_db, cfg.channel.nl_a = a.loss, a.nl
     cfg.train.snr_db, cfg.train.steps, cfg.train.seed = a.train_snr, a.steps, a.seed
     cfg.eval.n_streams = a.eval_streams
+    if a.lr is not None:
+        cfg.train.lr = a.lr
+    if a.lr_final is not None:
+        cfg.train.lr_final = a.lr_final
+    if a.batch is not None:
+        cfg.train.batch_streams = a.batch
     ch = Channel(cfg.channel)
     w, d = fit_ffe_dfe(ch, cfg.ffe, a.train_snr, seed=a.seed)
     model, hist = train_rnc(cfg, ch, w, d, log_every=500)
@@ -43,8 +53,8 @@ def main():
         print(f"snr {r['snr_db']:5.1f}  base {r['ffe_dfe_bit_err']:7d}  rnc {r['rnc_bit_err']:7d}")
     out = {"args": vars(a), "cfg": asdict(cfg), "rows": rows, "hist": hist,
            "params": count_params(model), "macs": count_macs(model)}
-    (RESULTS / "stats").mkdir(exist_ok=True)
-    (RESULTS / "stats" / f"L{a.loss:g}_nl{a.nl:g}_s{a.seed}.json").write_text(json.dumps(out, indent=1))
+    (RESULTS / a.outdir).mkdir(exist_ok=True)
+    (RESULTS / a.outdir / f"L{a.loss:g}_nl{a.nl:g}_s{a.seed}.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
